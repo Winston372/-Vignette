@@ -1,0 +1,11 @@
+Third-party components used for AI masks and beauty (all run locally in the browser)
+
+1. @vladmandic/human 3.3.6 (MIT) - lib/human/human.esm.js and lib/human/models/blazeface.*, facemesh.*
+   Face detection and 468-point face mesh used for face parts (face, eyes, brows, lips) and beauty.
+   Model weights are derived from MediaPipe (Apache-2.0) models.
+
+2. @mediapipe/selfie_segmentation 0.1.1675465747 (Apache-2.0) - lib/selfie/
+   Person segmentation for "AI subject". Files: selfie_segmentation.* (js, tflite, binarypb) and the
+   solution wasm/js files.
+
+Licence texts: https://github.com/vladmandic/human (MIT), https://www.apache.org/licenses/LICENSE-2.0 (Apache-2.0)

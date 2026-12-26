@@ -1,47 +1,70 @@
 # 暮光 · Vignette
 
-一個在瀏覽器裡執行的專業修圖工具。單一頁面，不需要安裝，RAW 與 AI 功能都在你自己的電腦上處理。
-A photo editor that runs in the browser. One page, nothing to install. RAW decoding and the AI features run on your own computer.
+**在瀏覽器裡修 RAW，從第一版還原到最後一點色調，都由你決定。**
 
----
+Develop RAW photos, fine-tune a portrait and compare edits side by side in your browser.
 
-## 中文
+[快速開始](#快速開始) · [跟著修一張](#跟著修一張) · [English](#english) · [Quick start](#quick-start)
 
-### 功能
-- **RAW 支援**：直接開啟 CR3 等 RAW 檔（內建 FlashRaw 解碼）。
-- **RAW 自動預處理**：匯入時分析每張照片的明暗、色彩、ISO 與場景，做出第一版還原，省下先恢復的時間。「智能還原」可隨時重做。
-- **機型色彩配置**：依相機機型套用色彩與降噪的起始值（目前有 Canon EOS RP）。
-- **自動白平衡**：以 Shades of Grey（Minkowski p=6）推算色偏，已經中性的照片不會被誤修。
-- **濾鏡**：超過 30 組，包含膠片風（Portra、Velvia、Gold、Instant）、復古褪色、電影青橙、黑白高反差與柔和、冷藍夜景、晨霧、日落、苔蘚等。還原時會依照片推薦合適的風格。
-- **遮罩**：AI 主體、天空、人物部位（臉、眼、唇、眉），以及線性、徑向與筆刷。每個遮罩都有自己的滑桿。
-- **AI 美顏**：找出臉部與五官，自動偵測瑕疵並修補，再分別柔化膚質、提亮眼睛、增色嘴唇。
-- **Claude 文字修圖**：用文字描述想要的效果，例如「更溫暖、膚色自然」。需要宿主提供 Claude 服務，沒有時按鈕會變成「自動修正」。
-- **分割對比、歷程、快照、多照片列**。
-- **自動還原設定**（「更多」選單或指令面板）：匯入時是否套用風格（不套用、套用照片建議的第一個風格、或固定使用指定風格）、風格強度，以及數值還原強度（0% 不改數值，100% 為完整自動還原）。預設不套用風格，保留你自己的風格。
-- **自動遮罩建議**（「更多」選單或指令面板）：分析照片，找出適合用線性漸層的亮度差（例如上方比下方亮很多），以及整張畫面的主要同色區（會列出佔畫面的比例）。每個建議附縮圖，可單獨加入或全部加入，加入後仍可用復原。只是建議，不會自動套用；同色區的範圍與色彩遮罩的判斷值一致。
-- **效能設定**（「更多」選單或指令面板）：顯示這台電腦的顯示卡、WebGL、WebGPU、核心數與記憶體；預覽等級（流暢、平衡、高畫質）可自動或手動選；「校正這台電腦」會用目前照片量測這台電腦的實際畫面間隔，選出它跑得動的最高等級；AI 遮罩後端預設為自動：這台電腦有 WebGPU 時，第一次使用 AI 會自動比較 WebGL 與 WebGPU 的速度，選快的並記住；沒有 WebGPU 就直接用 WebGL。也可以手動固定。
-- **相框與文字排版**，匯出為貼文、限時動態或完整尺寸。
-- **繁體中文與英文介面**，右上角可切換。
-- **首次使用導覽**：第一次開啟照片時會自動帶你走過主要功能，「教學」按鈕可重看。
-- **效能顯示**：按 Alt+Shift+P 顯示畫面間隔、渲染時間與 GPU 名稱，方便回報效能。
+![暮光人像調色示意圖，左側是原圖與調色後的分割對照，右側是曲線、風格與強度控制](thumb.png)
 
-### 執行方式
-需要支援 WebGL 2 的瀏覽器（Chrome、Edge、Safari 新版）。
+想讓紅衣更鮮明，又怕膚色也跟著變紅？打開內建的「人像」，試試「星期六 64」。把分割線拖過臉頰和衣領，看看在哪個強度，紅色剛好、膚色也自然。
 
-1. 下載並解壓縮。
-2. 用 HTTP 伺服器開啟，不要直接雙擊 `index.html`（WASM 與 AI 模型需要透過 HTTP 載入）。
-   - Visual Studio：用 Live Server 或 IIS Express 開啟資料夾。
-   - 命令列：在資料夾裡執行 `python -m http.server 8765`，再開啟 `http://localhost:8765/index.html`。
-3. 第一次開啟照片時會出現導覽。
+## 快速開始
 
-### 檔案結構
-- `index.html`：整個應用程式（HTML、CSS、JavaScript、WebGL 著色器）。
-- `lib/flashraw/`：RAW 解碼器（WASM）。
-- `lib/human/`：人臉偵測與 468 點臉部網格（@vladmandic/human，MIT）。
-- `lib/selfie/`：人像分割（@mediapipe/selfie_segmentation，Apache-2.0）。
-- `lib/THIRD_PARTY.txt`：第三方授權資訊。
+準備支援 **WebGL 2** 的瀏覽器（建議新版 Chrome、Edge 或 Safari）。介面右上角可切換繁體中文與英文。
 
-### 已知限制
+1. 下載並解壓縮**完整專案**，在同時看得到 `index.html` 和 `lib/` 的資料夾開啟終端機。
+2. 如果電腦有 Python 3，依系統執行下方其中一行。也可以用 VS Code 的 Live Server 開啟 `index.html`，直接使用它提供的網址。
+3. 使用 Python 時，開啟 [暮光本機版](http://127.0.0.1:8765/index.html)。使用期間保留終端機，結束時按 `Ctrl+C`。
+
+| 系統 | 在專案資料夾執行 |
+| --- | --- |
+| Windows | `py -3 -m http.server 8765 --bind 127.0.0.1` |
+| macOS / Linux | `python3 -m http.server 8765 --bind 127.0.0.1` |
+
+> **看得到介面，卻開不了 RAW？** 確認網址以 `http://` 或 `https://` 開頭。直接雙擊 `index.html` 可能使瀏覽器無法載入 RAW 解碼器與 AI 模型。
+
+## 跟著修一張
+
+1. **選照片。** 點「人像」就能試用，無須先匯入檔案。第一次開啟照片會出現導覽，日後可按「教學」重看。
+2. **試色調。** 選「星期六 64」，把「風格強度」從低慢慢往上拉。先看紅衣的飽和度，再看臉頰是否偏紅。
+3. **比一比。** 按 `Y` 開啟前後分割，左右拖動分割線。再按一次 `Y` 關閉。想快速看原圖，按住空白鍵即可。
+4. **存下來。** 按 `E` 開啟匯出，選擇 JPEG、PNG 或 WebP。想分享至社群，也能加上相框和文字，製作貼文或限時動態。
+
+### 換張照片，試試局部調整
+
+| ![曼哈頓街景](docs/skyline.jpg) | ![森林中的雙瀑布](docs/waterfall.jpg) | ![海灘與陽傘](docs/beach.jpg) |
+| --- | --- | --- |
+| **曼哈頓** · 試試高反差黑白，看看磚牆與玻璃的紋理。 | **瀑布** · 用筆刷選取水流，單獨提亮，保留森林的暗部。 | **海灘** · 用天空遮罩稍微壓暗天空，留住陽傘的亮度。 |
+
+*上圖為內建範例的裁切縮圖，尚未套用上述調整。*
+
+### 開始修自己的照片
+
+- **拍了 RAW？** 匯入 CR3 等支援的 RAW 檔後，暮光會依曝光、色彩、ISO 與場景先做一版還原。預設不套濾鏡。可按「智能還原」重做，也可從 30 多款風格中挑選膠片、電影青橙或黑白色調。內建範例不會觸發 RAW 還原。
+- **逆光人像臉太暗？** 用 AI 主體遮罩單獨提亮人物。臉部、眼睛、嘴唇、眉毛可分開調整，也能用線性、徑向或筆刷遮罩。AI 美顏可修補瑕疵、柔化膚質。
+- **兩版都喜歡？** 先留一張快照再改色，之後可回看歷程。一次開啟多張照片時，用下方照片列切換。
+
+**照片在哪裡處理？** RAW 解碼和內建 AI 遮罩在本機執行。網頁會向 Google Fonts 請求字型。選用 Claude 文字修圖時，宿主服務可能收到提示詞和照片預覽。沒有 Claude 時，按鈕會改為本機「自動修正」。
+
+<details>
+<summary>進階設定與效能排查</summary>
+
+從「更多」選單或指令面板開啟以下設定。
+
+- **自動還原設定**可分別調整數值還原強度（0% 保留原值，100% 完整還原）和風格強度。匯入時可不套風格、使用第一個推薦風格，或固定套用指定風格。
+- **自動遮罩建議**會列出適合漸層的亮度差與主要同色區。百分比代表畫面占比。可看縮圖後單獨加入或全部加入，並可復原。
+- **效能設定**可查看 GPU、WebGL、WebGPU、核心數與記憶體。拖動滑桿不順時，選「流暢」或用「校正這台電腦」依目前照片測試預覽等級。人臉模型預設在可用時比較 WebGL 與 WebGPU，記住較快的選項，也可手動指定。
+- **回報問題**時請附上瀏覽器版本、相機型號、檔案格式與重現步驟。按 `Alt+Shift+P` 可查看畫面間隔、渲染時間與 GPU 名稱。
+
+</details>
+
+<details>
+<summary>支援範圍與已知限制</summary>
+
+目前的機型專屬色彩與降噪起始值適用於 Canon EOS RP。自動白平衡採用 Shades of Grey（Minkowski p=6）。
+
 - 色彩校正是依 LibRaw 的 EOS RP 色彩矩陣與合成色卡調整的，還沒有用實拍色卡校準。
 - 白平衡的死區與強度門檻是用合成色卡調的，還沒有用大量實拍照片驗證。
 - 新濾鏡（Ektar、Fuji 400H、CineStill、Bleach Bypass、Cross Process、Rose Dusk）只用一張實拍照片目視檢查，沒有和原廠樣張比對。
@@ -53,64 +76,84 @@ A photo editor that runs in the browser. One page, nothing to install. RAW decod
 - 範例照片開啟時不會自動執行 RAW 預處理，只有匯入時才會。
 - AI 模型約 16 MB，已放在 `lib/`，不需要另外下載；只有 Claude 功能需要宿主服務。
 
-### 授權
-尚未指定。第三方函式庫的授權見 `lib/THIRD_PARTY.txt`。
-
-### 更新紀錄
-見 `README.txt`。
+</details>
 
 ---
 
 ## English
 
-### Features
-- **RAW support**: open CR3 and other RAW files directly (FlashRaw decoder, built in).
-- **RAW auto prep**: on import, each photo is analysed for exposure, colour, ISO and scene, and gets a first develop so you skip the initial recovery. Smart restore re-runs it at any time.
-- **Camera profiles**: starting values for colour and noise per camera body (Canon EOS RP for now).
-- **Auto white balance**: estimates the cast with Shades of Grey (Minkowski p=6). Photos that are already neutral are left alone.
-- **Looks**: more than 30, including film styles (Portra, Velvia, Gold, Instant), retro fade, cinema teal and orange, high-contrast and soft B&W, cold blue night, morning mist, sunset, moss. The restore suggests looks that fit the photo.
-- **Masks**: AI subject, sky, face parts (skin, eyes, lips, brows), plus linear, radial and brush. Each mask has its own sliders.
-- **AI beauty**: finds the face and features, detects blemishes and heals them, then softens skin, lifts the eyes and adds lip colour.
-- **Text editing with Claude**: describe the look you want, for example "warmer, natural skin". This needs a host that provides Claude. Without one, the button becomes automatic fix.
-- **Split view, history, snapshots, filmstrip** with several photos open.
-- **Auto restore settings** (More menu or command palette): whether a look is applied on import (none, the first look the analysis suggests, or a fixed look), look strength, and restore strength (0% changes no numbers, 100% is the full auto restore). The default applies no look, so your own style stays in charge.
-- **Mask suggestions** (More menu or command palette): analyses the photo and finds brightness falloff that suits a linear gradient (for example, a top much brighter than the bottom), and the main same-colour zones across the frame, with the share each covers. Each suggestion has a thumbnail; add one or all. Added masks can be undone. It only suggests and never applies anything on its own; each zone's colour range uses the same threshold as the colour mask.
-- **Performance settings** (More menu or command palette): shows this computer's graphics card, WebGL, WebGPU, CPU cores and memory. The preview tier (Smooth, Balanced, Quality) can be automatic or set by hand. "Calibrate this computer" measures the frame interval on the open photo and keeps the highest tier this machine can hold. The AI mask backend is automatic by default: on a computer with WebGPU, the first AI use times WebGL against WebGPU, keeps the faster one and remembers it. Without WebGPU, WebGL is used directly. It can also be fixed by hand.
-- **Frames and text layouts**, exported as a post, a story or full size.
-- **Traditional Chinese and English** interface, switched at the top right.
-- **First-run guide**: walks through the main features the first time you open a photo. The Guide button replays it.
-- **Performance readout**: press Alt+Shift+P to show frame interval, render time and the GPU name.
+**Try a film look on a portrait without losing natural skin tones.** Open the built-in portrait, choose Saturday 64 and drag the split across the model’s cheek and collar. Watch how the same adjustment changes two very different shades of red.
 
-### Running it
-Needs a browser with WebGL 2 (current Chrome, Edge or Safari).
+### Quick start
 
-1. Download and unzip.
-2. Serve the folder over HTTP. Do not double-click `index.html`, because the WASM decoder and the AI models must load over HTTP.
-   - Visual Studio: open the folder with Live Server or IIS Express.
-   - Command line: run `python -m http.server 8765` in the folder, then open `http://localhost:8765/index.html`.
-3. The guide appears the first time you open a photo.
+Use a WebGL 2 browser such as a recent version of Chrome, Edge or Safari. Switch languages in the top-right corner.
 
-### Layout
-- `index.html`: the whole application (HTML, CSS, JavaScript, WebGL shaders).
-- `lib/flashraw/`: RAW decoder (WASM).
-- `lib/human/`: face detection and the 468-point face mesh (@vladmandic/human, MIT).
-- `lib/selfie/`: person segmentation (@mediapipe/selfie_segmentation, Apache-2.0).
-- `lib/THIRD_PARTY.txt`: third-party licence notes.
+1. Extract the full project. Open a terminal in the folder containing both `index.html` and `lib/`.
+2. With Python 3 installed, run the command below for your system. Alternatively, open `index.html` with Live Server in VS Code and use the URL it provides.
+3. For Python, visit [Vignette on your computer](http://127.0.0.1:8765/index.html). Keep the terminal open until you finish, then press `Ctrl+C`.
 
-### Known limits
+| System | Command |
+| --- | --- |
+| Windows | `py -3 -m http.server 8765 --bind 127.0.0.1` |
+| macOS / Linux | `python3 -m http.server 8765 --bind 127.0.0.1` |
+
+Double-clicking `index.html` can prevent the RAW decoder and AI models from loading. Use HTTP or HTTPS.
+
+### Your first edit
+
+1. **Open Portrait.** The guide starts with your first photo. Replay it anytime with Guide.
+2. **Pick Saturday 64.** Slowly increase Look intensity until the shirt looks vivid and the skin still looks natural.
+3. **Press `Y`** and drag the divider to compare the two versions. Press `Y` again to close the split or hold Space to peek at the original.
+4. **Press `E`** to export a JPEG, PNG or WebP. Add a frame and text for a post or story.
+
+Try high-contrast monochrome on **Manhattan**, brush a little light onto the water in **Waterfall**, or use a sky mask to darken the sky in **Beach** without changing the umbrella.
+
+### Working with your own photos
+
+- **RAW development.** Import a supported RAW file such as a CR3. Vignette uses exposure, colour, ISO and scene information for a first pass. Smart restore repeats it. No look is applied by default. Explore 30+ looks, including film, teal and orange, and monochrome.
+- **Local edits.** Lift a backlit subject with an AI mask. Adjust skin, eyes, lips and brows separately, heal blemishes, or make your own linear, radial and brush masks.
+- **Versions.** Take a snapshot before trying another look. Revisit earlier edits in History and switch photos in the filmstrip.
+
+**Privacy.** RAW decoding and built-in AI masks run locally. The page requests fonts from Google Fonts. Optional Claude editing may send your prompt and an image preview to the host service. Without Claude, the button switches to the local Fix it tool.
+
+<details>
+<summary>Advanced settings and performance</summary>
+
+Open More or the command palette.
+
+- **Auto restore** controls adjustment strength (0% leaves values unchanged, 100% applies the full correction) separately from look intensity. Apply no look, the first recommendation or a fixed favourite on import.
+- **Mask suggestions** preview gradients and colour regions. Percentages show frame coverage. Add one or all, then undo if needed.
+- **Performance** shows GPU, WebGL, WebGPU, CPU cores and memory. Try Smooth if the preview lags, or calibrate using the current photo. When available, automatic mode times WebGL and WebGPU for face detection and remembers the faster option. Manual selection is available.
+- **Reporting a problem?** Include your browser version, camera, file format and steps to reproduce it. Press `Alt+Shift+P` for frame interval, render time and GPU name.
+
+</details>
+
+<details>
+<summary>Compatibility and known limits</summary>
+
+Camera-specific colour and noise defaults currently cover the Canon EOS RP. Auto white balance uses Shades of Grey (Minkowski p=6).
+
 - Colour starting points for the EOS RP follow the LibRaw colour matrix and synthetic colour charts. They have not been calibrated against a real colour-chart photo.
 - The white-balance dead zone and strength limits were tuned on synthetic charts. They have not been checked on a large set of real photos.
 - The six newest looks (Ektar, Fuji 400H, CineStill, Bleach Bypass, Cross Process, Rose Dusk) were checked by eye on one real photo only. They have not been compared with the manufacturers' reference samples.
 - Beauty is an approximation, not professional retouching. There are no hair, teeth or clothing masks yet.
 - The Claude panel was tested with a simulated host only. It has not been tested in a real host.
-- Mask suggestions come from simple analysis (brightness bands and k-means colour clusters). They were checked on a few development photos and are not guaranteed to be useful on every frame. A zone's percentage is its share of the frame, not a colour judgement.
+- Mask suggestions come from simple analysis (brightness bands and k-means colour clusters). They were checked on three CR3 photos and are not guaranteed to be useful on every frame. A zone's percentage is its share of the frame, not a colour judgement.
 - The automatic comparison was tested only for: no WebGPU (WebGL used directly), WebGPU failing to start (falls back to WebGL), and choosing and remembering by timing. The real WebGPU speed difference needs a computer with a WebGPU card to confirm. Only the face models (@vladmandic/human) are timed; person segmentation runs on MediaPipe's own runtime and is not affected by this setting.
 - The NPU is only detected and shown. It is not used for the AI masks: WebNN NPU support is still in preview, and the models are not WebNN graphs.
 - Sample photos do not run RAW auto prep when opened. Only imports do.
 - The AI models (about 16 MB) ship in `lib/`, so nothing extra needs downloading. Only the Claude features need a host service.
 
-### Licence
-Not decided yet. Third-party licences are listed in `lib/THIRD_PARTY.txt`.
+</details>
 
-### Changelog
-See `README.txt`.
+## 專案資訊 · Project notes
+
+- `index.html` — 編輯器與 WebGL 著色器 · Editor and WebGL shaders
+- `lib/flashraw/` — RAW 解碼 · FlashRaw WASM
+- `lib/human/` — 人臉偵測與 468 點網格 · Face detection and mesh (MIT)
+- `lib/selfie/` — 人像分割 · MediaPipe person segmentation (Apache-2.0)
+- [更新紀錄 · Changelog](README.txt) · [第三方授權 · Third-party licences](lib/THIRD_PARTY.txt)
+
+專案尚未指定授權條款。No project licence has been specified.
+
+範例照片 · Sample photos via Unsplash — Manhattan © Getty Images, Beach © Luigi Comba, Camera © Natalia Blauth. Portrait and Waterfall via Unsplash.
