@@ -2,6 +2,15 @@
 
 **在瀏覽器裡修 RAW，從第一版還原到最後一點色調，都由你決定。**
 
+Your photos. Your colours.
+
+[![Open Web Editor](https://img.shields.io/badge/▶_Open_Web_Editor-181818?style=for-the-badge)](https://winston372.github.io/-Vignette/)
+[![Download for Windows](https://img.shields.io/badge/Download_for_Windows-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/Winston372/-Vignette/releases)
+
+**直接在瀏覽器中開始修圖，無需安裝。**
+
+Edit your photos directly in your browser. No installation required.
+
 Develop RAW photos, fine-tune a portrait and compare edits side by side in your browser.
 
 [快速開始](#快速開始) · [跟著修一張](#跟著修一張) · [English](#english) · [Quick start](#quick-start)
