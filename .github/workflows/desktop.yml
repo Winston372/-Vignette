@@ -1,0 +1,39 @@
+# Builds the Windows app on a Windows machine at GitHub. Runs only when started by hand (Actions > Build desktop app > Run workflow).
+# The installer lands in a DRAFT release, which nobody else sees until it is published.
+name: Build desktop app
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build the installer
+        working-directory: desktop
+        shell: bash
+        run: |
+          npm install --no-audit --no-fund
+          npm run dist -- --publish never
+      - name: Check that the app starts
+        working-directory: desktop
+        run: |
+          $p = Start-Process -FilePath "dist/win-unpacked/Vignette.exe" -PassThru
+          Start-Sleep -Seconds 25
+          $p.Refresh()
+          if ($p.HasExited) { Write-Error "The app closed by itself, code $($p.ExitCode)"; exit 1 }
+          Write-Host "Running, window title: $($p.MainWindowTitle)"
+          Stop-Process -Id $p.Id -Force
+      - name: Put it in a draft release
+        working-directory: desktop
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $v = (Get-Content package.json -Raw | ConvertFrom-Json).version
+          gh release create "v$v" "dist/Vignette-Setup-$v.exe" --draft --target "${{ github.sha }}" --title "Vignette $v" --notes "Windows 64-bit"
+          if ($LASTEXITCODE) { exit 1 }
