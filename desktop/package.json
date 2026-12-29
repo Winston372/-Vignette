@@ -1,0 +1,47 @@
+{
+  "name": "vignette-studio",
+  "productName": "Vignette",
+  "version": "15.2.0",
+  "description": "暮光 Vignette 桌面版：在自己的電腦上修 RAW 與照片",
+  "author": "Vignette",
+  "main": "main.js",
+  "scripts": {
+    "copy": "node copy-app.js",
+    "start": "npm run copy && electron .",
+    "dist": "npm run copy && electron-builder --win nsis --x64"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "app.vignette.studio",
+    "productName": "Vignette",
+    "electronLanguages": [
+      "zh-TW",
+      "en-US"
+    ],
+    "files": [
+      "main.js",
+      "app/**/*",
+      "package.json"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "installerLanguages": [
+        "zh_TW",
+        "en_US"
+      ],
+      "shortcutName": "暮光 Vignette",
+      "artifactName": "Vignette-Setup-${version}.${ext}"
+    }
+  }
+}

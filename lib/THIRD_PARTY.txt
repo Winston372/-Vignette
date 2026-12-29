@@ -9,3 +9,28 @@ Third-party components used for AI masks and beauty (all run locally in the brow
    solution wasm/js files.
 
 Licence texts: https://github.com/vladmandic/human (MIT), https://www.apache.org/licenses/LICENSE-2.0 (Apache-2.0)
+
+3. MediaPipe selfie multiclass segmentation (Apache-2.0) - lib/segment/multiclass.json, multiclass.bin
+   Hair, face skin, body skin, clothes and accessories. Model by Google. The weights were converted from the
+   original .tflite file to an 8-bit format read by lib/segment/graph.js.
+
+4. MiDaS v2.1 small (MIT) - lib/depth/midas_small.json, midas_small.bin
+   Depth estimation for refocus. Source: https://github.com/isl-org/MiDaS (release v2_1, model_opt.tflite).
+   The weights were converted to an 8-bit format read by lib/segment/graph.js.
+
+   MIT License
+   Copyright (c) 2019 Intel ISL (Intel Intelligent Systems Lab)
+
+   Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated
+   documentation files (the "Software"), to deal in the Software without restriction, including without limitation
+   the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and
+   to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+   The above copyright notice and this permission notice shall be included in all copies or substantial portions of
+   the Software.
+
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO
+   THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+   AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF
+   CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
+   IN THE SOFTWARE.

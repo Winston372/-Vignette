@@ -3,8 +3,8 @@ Vignette - Professional photo editor (local copy)
 How to run in Visual Studio:
 1. Unzip the folder anywhere (for example C:\Projects\Vignette).
 2. Open the folder in Visual Studio (File > Open > Folder) or in VS Code.
-3. Serve it over HTTP. Do NOT double-click index.html: the WebAssembly
-   RAW decoder (lib/flashraw) will not load from file://.
+3. Double-click index.html, or serve it over HTTP (RAW files are then
+   developed in the background). Keep index.html next to the lib folder.
    - Visual Studio 2022: right-click index.html > "Open with" > Browser,
      or install the "Web Live Preview" / "Live Server" extension.
    - Or in a terminal inside the folder:  python -m http.server 8080
@@ -118,3 +118,32 @@ v14
 - 修正：建議分群時，相近的顏色會合併，避免同一個色系出現兩次；中性色改依亮度分段命名。
 - 測試：三張實拍 CR3 的分析結果、對話框開啟與截圖、單獨加入、全部加入（遮罩上限 10）、同色區容差與佔比核對（69.7% 對 69.2%、16.5% 對 17%）、選單與指令面板入口、中英各文字、零頁面錯誤；回歸測試（效能、自動還原、導覽）通過。
 - 限制：建議是簡單的演算法結果，不保證每張照片都有好的建議；測試樣本只有 3 張實拍照片。
+
+v15
+- 修膚去痘（新）：AI 在每張臉上找出痘痘與斑點並自動修補，不必一顆一顆刷。參數：去痘強度、偵測靈敏度、痘痘大小上限、保留痣、退紅、均勻膚色、磨皮、去油光、淡化黑眼圈；另有「一鍵修膚／輕微／加強／顯示位置」。
+- 拍完再對焦（新）：AI 估算每個位置的遠近，點照片任何位置即可改變焦點。可調光圈、清楚範圍、光斑亮度，散景形狀有圓形、六角、甜甜圈、愛心、星形；可輸出焦點移動短片。第一次使用需載入 18 MB 模型。
+- 證件照排版（新）：8 種尺寸，自動對準頭部比例，可換白／淡藍／藍／灰底，排在 4×6、5×7 或 A4，可 1 吋＋2 吋混排，附裁切線，輸出 JPEG／PNG／PDF。
+- AI 遮罩改用較精細的多類別模型：主體、背景、頭髮、臉部、身體皮膚、全部皮膚、衣服、配件，加上眼睛、眉毛、嘴唇、牙齒，共 12 種。
+- 自動調色：11 種算法（智慧、色調、對比、色彩、白平衡、人像膚色、均衡明暗、HDR、鮮明、清新、電影感），強度可調。
+- 構圖輔助：三分法、黃金比例、黃金螺旋、對角線、黃金三角、中心十字、細格線、貼文安全區、限動安全區；「構圖建議」依主角位置給出多種裁切。
+- 新增 22 種風格，共 74 種（含黑白與氛圍）。原本兩個風格共用代號 ektar100，後者已改為 ektarvivid。
+- 專業匯出：JPEG、PNG、WebP、AVIF（瀏覽器支援時）、TIFF、PDF、BMP；PNG／TIFF 可 16 位元；DPI、sRGB 描述檔、社群與沖印尺寸、填滿／模糊邊／留邊、文字或 logo 浮水印、一次輸出多種比例（zip）、匯出預設。
+- 手機：重新整理簡易模式的工具列與按鈕，偵測 LINE、Instagram、Facebook、Threads 等內建瀏覽器並引導改用系統瀏覽器，匯出後可分享、下載或長按儲存。範例照片改為需要時才下載。
+- 測試：在 Chromium 以手機尺寸（390×844、360×640、760×360）與桌面（1024、1360）模擬測試；沒有在真實手機、真實的 App 內建瀏覽器或 WebGPU 顯示卡上測試。
+  - 去痘：在一張人像上畫 16 顆模擬痘痘，找到並修掉 11 顆。漏掉的主要是半徑約 2 像素的小點。乾淨的原圖被多修 1 處。
+  - 景深模型轉成 8 位元後，與官方執行環境的輸出相關係數為 0.9996 以上（3 張範例）。
+  - 匯出檔以 Python Pillow 開啟檢查，16 位元 TIFF 與 PNG 的內容一致。
+- 限制：痘痘很小或臉在畫面中很小時會漏；玻璃、細髮絲與鏡面的景深可能不準。各國證件照規格會變，送件前請以受理機關公告為準；許多機關不接受修過的照片，所以預設使用未修圖原圖。
+
+v15.1
+- 新圖示：太陽被修圖分割線切成兩半，左邊是原片、右邊是暮光。網頁版（favicon、手機主畫面）與桌面版（Windows 執行檔）都已更換。舊圖示仍保留在 icons/3。
+- 使用教學分成兩種：簡單版 9 頁，只講先按哪裡；專業版電腦 21 頁、手機 20 頁，逐一說明每個面板的用途、操作方式與小技巧，並會自動打開對應面板。教學卡片上方可以隨時切換。
+- 桌面版（Windows 64 位元）：原始碼在 desktop/，安裝檔請放在 GitHub Releases（超過單一檔案 100 MB 的上限，不能放進儲存庫）。
+- 修正：照片還沒載入完成時移動滑鼠會產生錯誤；教學中按方向鍵不再同時切換照片。
+
+v15.2
+- 修正：直接點兩下 index.html 開啟時，AI 遮罩、修膚去痘、重新對焦與 RAW 解碼器無法載入。現在會改從 lib/offline 載入相同的模型，不需要架伺服器。
+- 修正：AI 沒有載入成功時，誤報為「找不到人臉或皮膚」。現在會顯示真正的原因，並且可以再試一次。
+- WebGPU 找不到人臉時，會先用 WebGL 再確認一次。
+- lib/offline 只在直接點開檔案時使用，放在網站上時不會下載，訪客不會多花流量。
+- 景深模型切成 4 MB 的小檔，可以直接用 GitHub 網頁上傳。
