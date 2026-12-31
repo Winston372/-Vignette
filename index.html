@@ -21,7 +21,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://winston372.github.io/-Vignette/docs/og.jpg">
 <meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}@supports (corner-shape: superellipse(1.5)) { button, input, select, textarea, [role="dialog"], .chip, .btn { corner-shape: superellipse(1.5); } }
-</style></head><body>
+</style><script src="stats.js" defer></script>
+</head><body>
 
 <meta name="claude:viewport-fit-sides" content="cover">
 
@@ -1082,6 +1083,30 @@ button,.chip,.tab{touch-action:manipulation;-webkit-tap-highlight-color:transpar
 @media (max-width:820px){#app[data-mode="simple"] #simple .spanel:has([data-pane="retouch"]:not(.off)),#app[data-mode="simple"] #simple .spanel:has([data-pane="focus"]:not(.off)){height:194px}[data-pane="retouch"] .snote,[data-pane="focus"] .snote{flex:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
 @media (max-width:430px){#app[data-mode="pro"] #top .brand{display:none}#app[data-mode="pro"] #top{padding-right:10px;padding-left:8px}}
 #vg-spot.none:after{display:none}
+/* New Year edition */
+#ny-pill{position:absolute;left:12px;bottom:12px;z-index:7;display:flex;align-items:center;gap:8px;height:44px;padding:0 16px 0 10px;border:0;border-radius:22px;background:linear-gradient(100deg,#ffe08f,#ffb347 55%,#ff7d5c);color:#24130a;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 4px 18px rgba(0,0,0,.4)}
+#ny-pill[hidden]{display:none}#ny-pill i{width:26px;height:26px;border-radius:50%;background:repeating-conic-gradient(#ffd98f 0 7deg,transparent 7deg 30deg),#24130a;-webkit-mask:radial-gradient(circle,#000 98%,transparent);mask:radial-gradient(circle,#000 98%,transparent)}
+#ny-pill:focus-visible,#ny button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#ny{position:absolute;left:14px;bottom:14px;z-index:8;width:min(430px,calc(100% - 28px));padding:12px 0 12px;border-radius:16px;background:#17131f;color:#f4eefa;box-shadow:0 12px 44px rgba(0,0,0,.55),inset 0 0 0 1px #3b3050;touch-action:auto}
+.nyh{display:flex;align-items:center;gap:10px;padding:0 8px 8px 16px}.nyh b{font-size:16px;color:#ffd98f}.nyc{font:600 12.5px/1 ui-monospace,Menlo,Consolas,monospace;color:#cfc3e2;margin-right:auto;white-space:nowrap}
+.nyo{height:32px;padding:0 12px;border:1px solid #54466f;border-radius:16px;background:none;color:#f4eefa;font-size:12.5px;cursor:pointer;white-space:nowrap}
+#ny .nyh .ib,#ny .nyh button:last-child{color:#f4eefa}
+.nyt{display:flex;margin:0 16px 10px;padding:3px;border-radius:10px;background:#251e33}.nyt button{flex:1;height:34px;border:0;border-radius:8px;background:none;color:#cfc3e2;font-size:14px;font-weight:600;cursor:pointer}.nyt button.on{background:#ffd98f;color:#24130a}
+.nyr{display:flex;gap:10px;overflow-x:auto;padding:4px 16px 6px;scrollbar-width:none}.nyr::-webkit-scrollbar{display:none}
+.nyk{flex:none;width:76px;padding:0;border:0;background:none;color:#e6ddf2;font-size:12px;line-height:1.3;cursor:pointer;text-align:center}.nyk i,.nyk canvas{display:grid;place-items:center;width:68px;height:60px;margin:0 auto 5px;border-radius:12px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}.nyk canvas{object-fit:cover;background:#251e33}
+.nyk i svg{width:24px;height:24px;color:#ffd98f}.nyk.ai i{background:#33284a}.nyk.on i{box-shadow:0 0 0 2px #17131f,0 0 0 4px #ffd98f}.nyk.on{color:#ffd98f;font-weight:700}
+.nys{display:flex;align-items:center;gap:12px;padding:4px 16px 0;font-size:13px;color:#cfc3e2}.nys input{flex:1;min-width:0;height:28px;accent-color:#ffb347}.nys output{width:30px;text-align:right;font-variant-numeric:tabular-nums}
+.nyn{margin:4px 16px 0;font-size:12.5px;line-height:1.45;color:#b6a9cb;min-height:18px}
+@media (max-width:820px){#ny{position:fixed;left:0;right:0;bottom:0;width:auto;z-index:30;border-radius:18px 18px 0 0;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}.nyt button,.nyo{min-height:40px}}
+@media (max-width:820px) and (orientation:landscape){#ny{left:auto;width:min(400px,60vw);border-radius:18px 0 0 0}}
+#app:has(.dlg) #ny-pill,#view:has(#toolbar2:not([hidden])) #ny-pill{display:none}
+.nyc{border:0;background:none;padding:8px 0;cursor:pointer}
+.nyg{display:flex;gap:10px;padding:0 16px 10px}.nyg button{flex:1;height:44px;border:1px solid #54466f;border-radius:12px;background:#251e33;color:#f4eefa;font-size:14px;font-weight:600;cursor:pointer}.nyg .pri{flex:1.5;border:0;background:linear-gradient(100deg,#ffe08f,#ffb347 55%,#ff7d5c);color:#24130a;font-weight:800;font-size:15px}
+#ny-fx{position:fixed;inset:0;z-index:90;pointer-events:none;display:grid;place-items:center}#ny-fx canvas{position:absolute;inset:0;width:100%;height:100%}
+.nyw{position:relative;max-width:86vw;padding:18px 28px;border-radius:18px;background:rgba(18,13,28,.82);color:#fff;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.5)}.nyw b{display:block;font-size:clamp(24px,6vw,38px);color:#ffd98f;line-height:1.25}.nyw span{display:block;margin-top:6px;font-size:16px;line-height:1.5}
+.nytips{margin:0;padding:0 0 0 22px}.nytips li{margin:0 0 14px;line-height:1.55}.nytips b,.nytips span{display:block}.nytips span{opacity:.8}
+#ny-inv{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:46px;margin-top:10px;padding:8px 14px;border:0;border-radius:16px;background:linear-gradient(100deg,#ffe08f,#ffb347 55%,#ff7d5c);color:#24130a;font-size:15px;font-weight:700;cursor:pointer}#ny-inv i{flex:none;width:24px;height:24px;border-radius:50%;background:repeating-conic-gradient(#ffd98f 0 7deg,transparent 7deg 30deg),#24130a}#ny-inv:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#app:has(#invite:not([hidden])) #ny-pill{display:none}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -5304,7 +5329,8 @@ function setMode(m, quiet) {
   if (!quiet && prev && prev !== m) toast(m === 'simple' ? 'Simple: looks, one-tap tools and a dial' : 'Pro: the full develop panel. Same edit.', 1800);
 }
 // ---- the invitation: open your own photos, or try one of ours ---------------------------------------
-function showInvite() { // the first screen: your own photos first; three sample photographs to try; one of them cycling through looks at rest
+function showInvite() { if ($('#ny') || (NY_ON && NY_Q.has('nye'))) return; showInvite0(); const g = $('#inv-open'); if (g) nyInvite(g); }
+function showInvite0() { // the first screen: your own photos first; three sample photographs to try; one of them cycling through looks at rest
   const v = $('#invite'); v.textContent = ''; v.classList.remove('gone'); v.hidden = false; appEl.classList.add('empty');
   const x = ibtn('x', 'Close', () => hideInvite(false)); x.classList.add('x');
   const big = el('button', 'big'); big.type = 'button'; big.id = 'inv-open'; big.append(icon('open'), el('span', null, 'Edit your own photos')); big.onclick = () => $('#file').click();
@@ -10124,6 +10150,204 @@ async function openIdPhoto() {
 }
 CMD_EXTRA.push(() => S.cur && !libVisible() && GL ? [{ g: 'File', name: 'ID photo sheet', keys: '', run: openIdPhoto }, { g: 'Refocus', name: 'Focus on subject', keys: '', run: dofAuto }, { g: 'Refocus', name: 'Focus video', keys: '', run: focusVideo }, { g: 'Refocus', name: 'Refocus off', keys: '', run: () => tweenTo({ dofAmt: 0 }, 250).then(() => commit('Refocus off')) }] : []);
 // ============================================================================
+// Limited edition: New Year's Eve (fireworks, concerts). Shown from now until the end of
+// 14 January 2027 on the visitor's clock, then gone by itself. ?ny=1 previews it later,
+// ?nye opens it straight away. It only drives sliders, masks and text that already exist.
+// ============================================================================
+const NY_Q = new URLSearchParams(location.search), NY_ON = NY_Q.get('ny') === '1' || Date.now() < new Date(2027, 0, 15).getTime(), NY_T0 = new Date(2027, 0, 1).getTime();
+const H0 = [0, 0, 0], NYS = {
+  fire: [
+    { id: 'auto', zh: '通透煙火', en: 'Crystal clear', auto: true, tip: ['自動去煙霧、壓過曝、提亮地景、降噪', 'Clears smoke, holds highlights, lifts the ground, calms noise'], bg: 'radial-gradient(circle at 50% 42%,#fff 0 3%,transparent 5%),repeating-conic-gradient(from 4deg at 50% 42%,#ffd98f 0 5deg,#0a0a16 5deg 20deg)', p: {} },
+    { id: 'clean', zh: '純黑夜空', en: 'Clean night', tip: ['壓黑天空、去煙霧、降噪', 'Black sky, less smoke, less noise'], bg: 'radial-gradient(circle at 50% 38%,#ffe9b8 0 5%,#c98b2e 9%,transparent 32%),#050509', p: { contrast: 14, highlights: -40, shadows: 10, blacks: -22, dehaze: 20, vibrance: 14, clarity: 8, nr: 34, nrColor: 45 } },
+    { id: 'gold', zh: '金色花火', en: 'Golden', tip: ['金黃火花、暖色光暈', 'Golden sparks with a warm glow'], bg: 'radial-gradient(circle at 50% 40%,#fff3c4 0 6%,#ffb52e 16%,#8a3d06 40%,#120a08 72%)', p: { contrast: 14, highlights: -14, blacks: -22, temp: 16, vibrance: 12, dehaze: 16, glow: 20, bloom: 12, nr: 26, nrColor: 38 }, hsl: [H0, [4, 18, 4], [-6, 26, 6], H0, [0, -16, 0], [0, -18, -6], H0, H0] },
+    { id: 'neon', zh: '霓虹煙花', en: 'Neon', tip: ['每種顏色都更鮮豔', 'Every colour turned up'], bg: 'conic-gradient(from 20deg at 50% 45%,#ff2f7d,#ffb02e,#35e0c2,#3b7bff,#b04dff,#ff2f7d)', p: { contrast: 18, highlights: -26, blacks: -24, vibrance: 42, saturation: 14, clarity: 12, dehaze: 18, glow: 12, nr: 28, nrColor: 45 } },
+    { id: 'dream', zh: '夢幻光暈', en: 'Dreamy glow', tip: ['火花外圍散開柔光', 'Soft light around every spark'], bg: 'radial-gradient(circle at 50% 42%,#fff 0 4%,#ffc6ec 18%,#8a6bff 46%,#1a1440 80%)', p: { contrast: 6, highlights: -12, blacks: -14, vibrance: 16, tint: 6, dehaze: 8, glow: 42, bloom: 26, diffuse: 18, nr: 24, nrColor: 36 } },
+    { id: 'city', zh: '城市夜景', en: 'City lights', tip: ['提亮建築，保住煙火', 'Lifts the buildings, keeps the sparks'], bg: 'linear-gradient(180deg,#0a1030 0 48%,#ffb35c 50%,#2a1c18 58%,#0c0b10)', p: { exposure: .3, contrast: 8, highlights: -52, shadows: 46, whites: -10, vibrance: 14, clarity: 14, nr: 42, nrColor: 50 } },
+    { id: 'film', zh: '底片煙火', en: 'Film night', tip: ['紅色光暈與顆粒', 'Red halation and grain'], bg: 'radial-gradient(circle at 50% 42%,#ffe7c2 0 5%,#ff6a3c 15%,#5b1512 42%,#160c0c 75%)', p: { contrast: 12, highlights: -20, blacks: -8, temp: 6, vibrance: 6, halation: 46, bloom: 10, grain: 26, grainSize: 26, vignette: -14, nrColor: 40 } }],
+  stage: [
+    { id: 'save', zh: '救回燈光', en: 'Tame lights', tip: ['壓下過亮的舞台燈和螢幕', 'Pulls back blown lights and screens'], bg: 'linear-gradient(200deg,#fff 0 6%,#8fb4ff 20%,#23306a 55%,#08080f)', p: { contrast: 6, highlights: -72, shadows: 24, whites: -28, clarity: 10, dehaze: 10, nr: 38, nrColor: 50 } },
+    { id: 'pop', zh: '舞台霓虹', en: 'Stage neon', tip: ['紫紅與藍光更濃', 'Deeper magenta and blue'], bg: 'linear-gradient(120deg,#ff2fa0,#7a2bff 50%,#1f7bff)', p: { contrast: 18, highlights: -34, blacks: -16, vibrance: 34, saturation: 8, dehaze: 14, glow: 14, nr: 34, nrColor: 45 }, hsl: [H0, H0, H0, H0, H0, [0, 14, 0], [0, 16, 0], [0, 16, 0]] },
+    { id: 'lift', zh: '搖滾區夜拍', en: 'Dark hall', tip: ['太暗的照片提亮並降噪', 'Brightens a dark shot, calms the noise'], bg: 'linear-gradient(0deg,#0b0b10,#3a3346 45%,#d9c8ff)', p: { exposure: .55, contrast: 4, highlights: -46, shadows: 42, blacks: 6, vibrance: 8, nr: 58, nrColor: 65, sharpen: 18, sharpMask: 60 } },
+    { id: 'haze', zh: '煙霧光束', en: 'Light beams', tip: ['光束更立體', 'Gives the beams shape'], bg: 'linear-gradient(105deg,#0a0a14 20%,#79e0ff 34%,#0a0a14 46%,#ff7ad9 62%,#0a0a14 78%)', p: { contrast: 22, highlights: -30, shadows: -6, blacks: -20, clarity: 26, dehaze: 24, vibrance: 14, glow: 10, nr: 32, nrColor: 45 } },
+    { id: 'mono', zh: '黑白現場', en: 'Mono live', tip: ['雜色一次消失，更有張力', 'No colour noise, more drama'], bg: 'linear-gradient(120deg,#fff,#777 40%,#050505)', p: { contrast: 30, highlights: -34, shadows: 10, blacks: -16, saturation: -100, clarity: 18, grain: 30, grainSize: 28, vignette: -18, nr: 24, nrColor: 100 } },
+    { id: 'sticks', zh: '螢光棒海', en: 'Light sticks', tip: ['點點光芒散開', 'Lets the small lights bloom'], bg: 'radial-gradient(circle at 20% 60%,#7dffb0 0 6%,transparent 14%),radial-gradient(circle at 52% 40%,#ff8ce0 0 7%,transparent 16%),radial-gradient(circle at 80% 66%,#86b6ff 0 6%,transparent 15%),#0b0a18', p: { contrast: 8, highlights: -20, shadows: 10, blacks: -12, vibrance: 28, glow: 32, bloom: 24, diffuse: 8, nr: 34, nrColor: 50 } }],
+  words: [
+    { id: 'hny', name: 'Happy New Year', zh: '新年快樂', frame: { style: 'none', aspect: 'fit' }, text: [{ t: 'Happy New Year', font: 'serif', size: 9, y: 0.84, color: '#ffe2a0' }, { t: '2027', font: 'wide', size: 6, y: 0.93, color: '#ffffff', ls: 0.3 }] },
+    { id: 'big', name: '2027', zh: '大字 2027', frame: { style: 'none', aspect: 'fit' }, text: [{ t: '2027', font: 'mast', size: 26, y: 0.17, color: '#ffffff' }, { t: 'HELLO', font: 'sans', size: 3.4, y: 0.05, color: '#ffd27a', ls: 0.5 }] },
+    { id: 'zero', name: 'Midnight', zh: '零點零分', frame: { style: 'black', size: 4, aspect: 'fit' }, text: [{ t: '00:00', font: 'mono', size: 11, x: 0.09, y: 0.86, align: 'left', color: '#ffffff' }, { t: '2027.01.01', font: 'mono', size: 3.6, x: 0.09, y: 0.93, align: 'left', color: '#ff9a4a', ls: 0.12 }] },
+    { id: 'count', name: 'Countdown', zh: '倒數 3 2 1', frame: { style: 'none', aspect: 'fit' }, text: [{ t: '3   2   1', font: 'wide', size: 10, y: 0.86, color: '#ffffff' }, { t: '2026 → 2027', font: 'mono', size: 3.4, y: 0.94, color: '#ffd27a', ls: 0.1 }] },
+    { id: 'live', name: 'Live ticket', zh: '演唱會票根', frame: { style: 'ticket', size: 3, aspect: 'fit' }, text: [{ t: 'NYE\nLIVE', font: 'wide', size: 6.5, x: 0.89, y: 0.42, color: '#5a3a22', ls: 0.04 }, { t: '2026.12.31', font: 'mono', size: 2.8, x: 0.89, y: 0.7, color: '#5a3a22' }] },
+    { id: 'zhny', name: 'New Year, Chinese', zh: '中文賀詞', frame: { style: 'white', size: 5, aspect: 'fit' }, text: [{ t: '新年快樂　2027', font: 'sans', size: 5, y: 0.955, color: '#b3261e', ls: 0.16 }] }]
+};
+const NY_KEYS = [...new Set(['exposure', 'texture', 'sharpen', 'sharpMask', ...[...NYS.fire, ...NYS.stage].flatMap(s => Object.keys(s.p))])], NY_MASK = '舞台膚色 · Stage skin';
+S.ny = null; S.nyAmt = 100; S.nyTab = 'fire';
+const nySig = () => JSON.stringify([NY_KEYS.map(k => P[k]), P.hsl]), nyOn = () => !!(S.ny && S.cur && S.ny.img === S.cur.id && S.ny.sig === nySig());
+const NY_CORE = '跨年：火花中心 · Spark cores', NY_SKY = '跨年：去煙霧 · Clear smoke', NY_FG = '跨年：地景提亮 · Lift the ground';
+// what the night looks like: how grey the sky is and where, how much is blown out, how noisy, and where the ground starts
+function nyNight(I) {
+  if (I._nyF) return I._nyF; const M = MASK_RES, n = M * M, C = 16, G = M / C, px = srcCrop(I, [0, 0, 1, 1], M, M), L = new Float32Array(n); let blown = 0, lit = 0, noise = 0, nn = 0, sat = 0;
+  for (let i = 0; i < n; i++) { const r = px[i * 4], g = px[i * 4 + 1], b = px[i * 4 + 2]; L[i] = (.2126 * r + .7152 * g + .0722 * b) / 255; const mx = Math.max(r, g, b); if (mx > 150) { lit++; sat += (mx - Math.min(r, g, b)) / mx; if (Math.min(r, g, b) > 244) blown++; } }
+  const cell = new Float32Array(G * G), v = []; // the darker third of every cell: smoke and sky, not the sparks in front of it
+  for (let y = 0; y < G; y++) for (let x = 0; x < G; x++) { v.length = 0; for (let j = 0; j < C; j += 2) for (let i = 0; i < C; i += 2) v.push(L[(y * C + j) * M + x * C + i]); v.sort((p, q) => p - q); cell[y * G + x] = v[v.length * .3 | 0]; if (y < G * .5) { noise += v[v.length * .45 | 0] - v[v.length * .15 | 0]; nn++; } }
+  const top = Array.from(cell.subarray(0, Math.floor(G * .55) * G)).sort((p, q) => p - q), sky = top[top.length >> 1], fgc = new Float32Array(G * G), deep = new Float32Array(G * G), low = Array.from(cell.subarray((G - 5) * G)).sort((p, q) => p - q), g0 = low[low.length >> 1], thr = Math.sqrt(Math.max(.004, g0) * sky); let cols = 0; // thr: halfway between the ground and the smoke
+  if (sky > .05 && g0 < sky * .62) for (let x = 0; x < G; x++) { let y = G - 1, miss = 0; for (; y > G * .3; y--) { if (cell[y * G + x] < thr) miss = 0; else if (++miss > 1) break; } if (y < G - 3) cols++; for (let j = y + 1 + miss; j < G; j++) { fgc[j * G + x] = 1; deep[j * G + x] = clamp((j - y - miss - 2) / 3, 0, 1); } }
+  const found = cols > G * .3; if (!found) for (let y = 0; y < G; y++) for (let x = 0; x < G; x++) fgc[y * G + x] = .7 * smooth01(y / G, .68, .86);
+  const bg = boxBlur(cell, G, G, 1), fgs = found ? fgc : boxBlur(fgc, G, G, 1), up = (g, x, y) => { const fx = clamp((x + .5) / C - .5, 0, G - 1), fy = clamp((y + .5) / C - .5, 0, G - 1), a = fx | 0, b = fy | 0, a1 = Math.min(G - 1, a + 1), b1 = Math.min(G - 1, b + 1), u = fx - a, w = fy - b; return (g[b * G + a] * (1 - u) + g[b * G + a1] * u) * (1 - w) + (g[b1 * G + a] * (1 - u) + g[b1 * G + a1] * u) * w; };
+  const top3 = new Float32Array(G * G); for (let y = 0; y < G; y++) for (let x = 0; x < G; x++) { let m = 0; for (let j = Math.max(0, y - 1); j <= Math.min(G - 1, y + 1); j++) for (let i = Math.max(0, x - 1); i <= Math.min(G - 1, x + 1); i++) m = Math.max(m, cell[j * G + i]); top3[y * G + x] = m; }
+  const B = new Float32Array(n), F = new Float32Array(n); let q = new Float32Array(n), core = new Float32Array(n); // q: brightness at the pixel without the sparks, so rooflines stay crisp
+  for (let y = 0; y < M; y++) for (let x = 0; x < M; x++) { const i = y * M + x; B[i] = up(top3, x, y); q[i] = Math.min(L[i], B[i] + .03); const f = up(fgs, x, y); F[i] = f; core[i] = Math.min(px[i * 4], px[i * 4 + 1], px[i * 4 + 2]) > 243 ? 1 : 0; }
+  q = boxBlur(q, M, M, 2); core = boxBlur(core, M, M, 5); for (let i = 0; i < n; i++) core[i] = smooth01(core[i], .3, .75); core = boxBlur(core, M, M, 5); let cs = 0; for (let i = 0; i < n; i++) cs += core[i];
+  // buildings have fine detail and smoke has none; the wide brightness tells buildings from the sparks themselves
+  let tex = boxBlur(L, M, M, 2), wide = new Float32Array(n); for (let i = 0; i < n; i++) { tex[i] = Math.abs(L[i] - tex[i]); wide[i] = Math.max(px[i * 4], px[i * 4 + 1], px[i * 4 + 2]) / 255; } tex = boxBlur(tex, M, M, 6); wide = boxBlur(boxBlur(wide, M, M, 18), M, M, 18);
+  const tb = Float32Array.from(tex.subarray(0, n >> 1)).sort()[n >> 2]; for (let i = 0; i < n; i++) tex[i] = smooth01(tex[i], tb * 2 + .002, tb * 4 + .009) * (1 - smooth01(wide[i], .24, .42)) * smooth01(i / n, .12, .3); tex = boxBlur(tex, M, M, 4);
+  let smoke = new Float32Array(n), fg = new Float32Array(n);
+  for (let y = 0; y < M; y++) for (let x = 0; x < M; x++) { const i = y * M + x, f = F[i] * (found ? Math.max(up(deep, x, y), 1 - smooth01(q[i], thr * .85, thr * 1.2)) : 1); fg[i] = Math.max(f, found ? 0 : .62 * tex[i]) * (1 - .6 * smooth01(L[i], .5, .85)); smoke[i] = smooth01(q[i], .025, .15) * (1 - smooth01(L[i] - B[i], .05, .2)) * (1 - smooth01(Math.max(px[i * 4], px[i * 4 + 1], px[i * 4 + 2]) / 255, .3, .72)) * (1 - .85 * tex[i]) * (1 - f) * (found ? 1 : 1 - .6 * smooth01(y / M, .7, .9)); }
+  smoke = boxBlur(smoke, M, M, 1); fg = boxBlur(fg, M, M, found ? 1 : 8); const ras = g => { const o = new Uint8Array(n); for (let i = 0; i < n; i++) o[i] = Math.round(clamp(g[i], 0, 1) * 255); return o; };
+  const srt = Float32Array.from(L).sort(); return I._nyF = { sky, blown: lit ? blown / lit : 0, sat: lit ? sat / lit : 0, noise: nn ? noise / nn : 0, mid: srt[n >> 1], hi: srt[n * .995 | 0], found, smoke: ras(smoke), fg: ras(fg), core: cs > n * .0004 ? ras(core) : null };
+}
+function nyTarget(tab, st, I) { // the style, bent to this photo
+  const t = Object.assign({}, st.p); if (!I.proxy) return t;
+  if (tab === 'stage') { const { H, pct } = acHist(I.proxy.px), hi = pct(H[3], .995), mid = pct(H[3], .9); if (hi > .97 && t.highlights) t.highlights = Math.max(-100, t.highlights - 12); t.exposure = clamp(+((t.exposure || 0) + clamp(Math.log2(toLin(.58) / Math.max(.004, toLin(mid))) * .35, -.35, .6)).toFixed(2), -1, 1.3); return t; }
+  const f = nyNight(I), ev = clamp(Math.log2(toLin(.9) / Math.max(.01, toLin(f.hi))) * .5, 0, .8);
+  if (st.auto) { const bl = clamp(f.blown / .35, 0, 1); Object.assign(t, { exposure: +(ev + .12).toFixed(2), contrast: 12, highlights: -Math.round(70 + 28 * bl), whites: -Math.round(30 + 55 * bl), shadows: 22, blacks: -Math.round(clamp(10 + f.sky * 60, 10, 28)), dehaze: Math.round(clamp(10 + f.sky * 60, 10, 25)), clarity: 16, texture: 14, vibrance: Math.round(clamp(40 - f.sat * 22, 18, 36)), sharpen: 30, sharpMask: 72, nr: Math.round(clamp(10 + f.noise * 500, 12, 32)), nrColor: 45 }); }
+  else { t.exposure = +((t.exposure || 0) + ev * .7 - .2 * clamp(f.blown / .35, 0, 1)).toFixed(2); if (f.blown > .15) t.highlights = Math.max(-100, (t.highlights || 0) - 20); }
+  return t;
+}
+function nyMasks(tab, st, I) { // two ordinary masks, so both can be changed or deleted under Masks
+  if (tab !== 'fire') return []; const f = nyNight(I), k = st.id === 'dream' || st.id === 'film' ? .65 : 1, out = [];
+  if (f.sky > .035) out.push({ name: NY_SKY, ras: f.smoke, adj: { exposure: -clamp(.5 + f.sky * 6, .5, 1.5) * k, saturation: -52 * k, dehaze: 10 * k, noise: 40 * k } });
+  out.push({ name: NY_FG, ras: f.fg, adj: { exposure: st.id === 'city' ? .35 : .5, shadows: st.id === 'city' ? 20 : 34, contrast: 6, clarity: 8, saturation: -14, noise: 40 } });
+  // a centre recorded pure white has no colour to recover: pulled down it would turn into a grey disc, so it keeps its light
+  if (f.core) { const t = nyTarget(tab, st, I), hl = -(t.highlights || 0), wh = -(t.whites || 0); if (hl + wh > 15) out.push({ name: NY_CORE, ras: f.core, adj: { highlights: clamp(hl, 0, 100), whites: clamp(wh, 0, 100), exposure: .25 } }); } return out;
+}
+const nyDrop = () => { for (let i = P.masks.length - 1; i >= 0; i--) if ([NY_SKY, NY_FG, NY_CORE].includes(P.masks[i].name)) P.masks.splice(i, 1); S.sel = clamp(S.sel, -1, P.masks.length - 1); uploaded = []; };
+function nyBlend(a) {
+  const q = S.ny; if (!q) return; for (const k of NY_KEYS) { const r = rangeOf(k), to = q.to[k] == null ? DEF[k] : q.to[k], v = q.from.num[k] + (to - q.from.num[k]) * a; P[k] = clamp(+(Math.round(v / r[2]) * r[2]).toFixed(3), r[0], r[1]); }
+  P.hsl = q.from.hsl.map((h, i) => h.map((v, j) => Math.round(clamp(v + ((q.hsl ? q.hsl[i][j] : 0) - v) * Math.min(1, a) + (q.hsl && a > 1 ? q.hsl[i][j] * (a - 1) : 0), -100, 100))));
+  for (const m of q.masks) { const t = P.masks.find(x => x.name === m.name); if (t) for (const k in m.adj) { const r = rangeOf(k), d = k === 'exposure' ? 100 : 1; t.adj[k] = clamp(Math.round(m.adj[k] * a * d) / d, r[0], r[1]); } }
+  q.sig = nySig(); syncAll(); invalidate(0);
+}
+function nyApply(tab, id) {
+  const I = S.cur; if (!I || !I.src) { toast(zt('請先開啟一張照片', 'Open a photo first')); return; } endIntro(); hideInvite(true); cancelTweens(true);
+  const st = NYS[tab].find(s => s.id === id), on = nyOn(), from = on ? S.ny.from : { num: Object.fromEntries(NY_KEYS.map(k => [k, P[k]])), hsl: JSON.parse(JSON.stringify(P.hsl)) };
+  if (on && S.ny.id === id) { S.ny.masks = []; nyBlend(0); nyDrop(); S.ny = null; syncAll(); invalidate(0); commit(zt('關閉跨年風格', 'New Year style off')); return; }
+  nyDrop(); let masks = []; try { masks = nyMasks(tab, st, I); } catch (e) { console.warn(e); }
+  for (const m of masks) if (P.masks.length < MAXM) P.masks.push(newMask('brush', { name: m.name, raster: m.ras, base: m.ras, refined: true })); S.sel = -1; S.overlay = false; uploaded = [];
+  S.ny = { img: I.id, id, from, to: nyTarget(tab, st, I), hsl: st.hsl, masks }; nyBlend(S.nyAmt / 100); commit(zt('跨年：' + st.zh, 'New Year: ' + st.en)); shimmer();
+  if (st.auto) { const f = I._nyF; toast(f.blown > .35 ? zt('已去煙霧、提亮地景。火花中心已經拍到全白，那裡的顏色救不回來', 'Smoke cleared, ground lifted. The centres were recorded pure white, so their colour cannot come back') : zt('完成：去煙霧、強化光軌、提亮地景', 'Done: smoke cleared, trails sharpened, ground lifted'), 3600); }
+}
+// several shots from one spot, joined by keeping the brighter of each pixel (Lighten), after lining up the ground
+async function nyStack(files) {
+  files = [...files].filter(f => !isRawName(f.name)).slice(0, 8); if (files.length < 2) { toast(zt('請一次選 2 到 8 張同一個位置拍的 JPG 或 HEIC', 'Choose 2 to 8 JPG or HEIC shots taken from one spot'), 3600); return null; }
+  busy(true, zt('疊合煙火', 'Stacking the fireworks'), .05);
+  try {
+    const cap = coarse ? 3000 : 4500, first = await createImageBitmap(files[0], { imageOrientation: 'from-image' }), k = Math.min(1, cap / Math.max(first.width, first.height)), w = Math.round(first.width * k), h = Math.round(first.height * k), cv = el('canvas'); cv.width = w; cv.height = h; const x = cv.getContext('2d');
+    const small = el('canvas'), sx = small.getContext('2d', { willReadFrequently: true });
+    const edges = (b, sw) => { const sh = Math.round(h / w * sw); small.width = sw; small.height = sh; sx.imageSmoothingQuality = 'high'; sx.drawImage(b, 0, 0, sw, sh); const d = sx.getImageData(0, 0, sw, sh).data, g = new Float32Array(sw * sh); for (let i = 0; i < g.length; i++) g[i] = Math.min(150, d[i * 4 + 1]); const o = new Float32Array(sw * sh); for (let yy = 1; yy < sh; yy++) for (let xx = 1; xx < sw; xx++) { const i = yy * sw + xx; o[i] = Math.abs(g[i] - g[i - 1]) + Math.abs(g[i] - g[i - sw]); } return { o, sw, sh }; };
+    const match = (A, B, cx, cy, R) => { const { sw, sh } = A, m = R + Math.max(Math.abs(cx), Math.abs(cy)) + 1, cost = (dx, dy) => { let s = 0; for (let yy = Math.floor(sh * .55); yy < sh - m; yy++) for (let xx = m; xx < sw - m; xx++) s += Math.abs(A.o[yy * sw + xx] - B.o[(yy - dy) * sw + xx - dx]); return s; }; const zero = cost(0, 0); let r = [cx, cy, cost(cx, cy)]; for (let dy = cy - R; dy <= cy + R; dy++) for (let dx = cx - R; dx <= cx + R; dx++) { const c = cost(dx, dy); if (c < r[2]) r = [dx, dy, c]; } return r[2] > zero * .95 ? [0, 0] : r; };
+    x.drawImage(first, 0, 0, w, h); const S1 = Math.min(240, w), S2 = Math.min(960, w), S3 = Math.min(w, 2400), r1 = edges(first, S1), r2 = edges(first, S2), r3 = edges(first, S3); first.close(); let used = 1, skipped = 0; x.globalCompositeOperation = 'lighten';
+    for (let n = 1; n < files.length; n++) { busy(true, zt('疊合煙火', 'Stacking the fireworks'), n / files.length); await new Promise(r => setTimeout(r, 0)); const b = await createImageBitmap(files[n], { imageOrientation: 'from-image' });
+      if (Math.abs(b.width / b.height - w / h) > .02) { skipped++; b.close(); continue; }
+      let [mx, my] = match(r1, edges(b, S1), 0, 0, 8); [mx, my] = match(r2, edges(b, S2), Math.round(mx * S2 / S1), Math.round(my * S2 / S1), 4); [mx, my] = match(r3, edges(b, S3), Math.round(mx * S3 / S2), Math.round(my * S3 / S2), 2);
+      x.drawImage(b, Math.round(mx * w / S3), Math.round(my * w / S3), w, h); b.close(); used++; }
+    const blob = await new Promise(r => cv.toBlob(r, 'image/jpeg', .96)); cv.width = cv.height = 1; if (!blob) throw new Error('canvas'); busy(false);
+    if (used < 2) { toast(zt('照片的比例不同，無法疊合', 'The shots have different shapes and cannot be stacked'), 3600); return null; }
+    await openFiles([new File([blob], zt('煙火疊圖', 'Fireworks stack') + '.jpg', { type: 'image/jpeg' })]); toast(zt('疊好 ' + used + ' 張', used + ' shots stacked') + (skipped ? zt('，略過 ' + skipped + ' 張比例不同的', ', ' + skipped + ' skipped') : ''), 2600); return used;
+  } catch (e) { console.warn(e); toast(zt('疊圖失敗：這個瀏覽器讀不了其中一張照片', 'Stacking failed: this browser cannot read one of the shots'), 3800); return null; } finally { busy(false); }
+}
+// ---- small surprises ------------------------------------------------------------------------------------------------
+const NY_WISH = [['新年快樂！願你按下的每一次快門都剛剛好', 'Happy New Year! May every shutter be right on time'], ['2027，好光都會等你', '2027: the good light will wait for you'], ['今年拍的每一張，都對到焦', 'Everything in focus this year'], ['大吉：記憶卡永遠不會滿', 'Great luck: your card never fills up'], ['中吉：下雨天也有好照片', 'Good luck: rain makes good photos too'], ['大吉：想見的人，都會入鏡', 'Great luck: everyone you miss will be in the frame'], ['小吉：記得充電', 'A little luck: remember to charge'], ['大吉：第一排是你的', 'Great luck: front row is yours']];
+let nyLast = 0;
+function nyParty(title, line) { // a short burst over the app; never blocks a tap
+  if ($('#ny-fx')) return; nyLast = Date.now(); const box = el('div'); box.id = 'ny-fx'; box.setAttribute('role', 'status'); const t = el('div', 'nyw'); t.append(el('b', null, title || zt('新年快樂 2027', 'Happy New Year 2027')), el('span', null, line || '')); box.appendChild(t); appEl.appendChild(box); const end = () => box.remove();
+  if (reduceMotion) { setTimeout(end, 3200); return; }
+  const cv = el('canvas'), d = Math.min(2, devicePixelRatio || 1), W = innerWidth, H = innerHeight; cv.width = W * d; cv.height = H * d; box.prepend(cv); const x = cv.getContext('2d'); x.scale(d, d); const cols = ['#ffd98f', '#ff7d9c', '#8fd3ff', '#c9a2ff', '#9ff0c2'], pts = [], t0 = performance.now(); let shot = 0, prev = t0;
+  const boom = () => { const cx = W * (.15 + Math.random() * .7), cy = H * (.12 + Math.random() * .36), c = cols[shot++ % cols.length], n = coarse ? 46 : 70, s = Math.min(W, H) * (.24 + Math.random() * .14); for (let i = 0; i < n; i++) { const a = i / n * 6.283 + Math.random() * .1, v = s * (.6 + Math.random() * .5); pts.push({ x: cx, y: cy, vx: Math.cos(a) * v, vy: Math.sin(a) * v, l: 1, c }); } };
+  const step = now => { const dt = Math.min(.05, (now - prev) / 1000), e = now - t0; prev = now; if (shot < 6 && e > shot * 380) boom(); x.globalCompositeOperation = 'destination-out'; x.fillStyle = 'rgba(0,0,0,' + Math.min(1, dt * 5) + ')'; x.fillRect(0, 0, W, H); x.globalCompositeOperation = 'lighter'; x.lineWidth = 2; x.lineCap = 'round';
+    for (const p of pts) { if (p.l <= 0) continue; const ox = p.x, oy = p.y; p.vx *= 1 - 1.6 * dt; p.vy = p.vy * (1 - 1.6 * dt) + 46 * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.l -= dt * .62; x.globalAlpha = Math.max(0, p.l); x.strokeStyle = p.c; x.beginPath(); x.moveTo(ox, oy); x.lineTo(p.x, p.y); x.stroke(); } x.globalAlpha = 1;
+    if (e < 4000 && box.isConnected) requestAnimationFrame(step); else end(); }; requestAnimationFrame(step);
+}
+const nyWish = () => { const w = NY_WISH[Math.random() * NY_WISH.length | 0]; return zt(w[0], w[1]); };
+const NY_TIPS = [['留 1/3 給地景', '煙火佔畫面約 2/3，地標、水面倒影或人群剪影佔 1/3，上方多留一點天空。', 'Give a third to the ground', 'Fireworks fill two thirds; a landmark, a reflection or the crowd fills the rest. Leave room above.'], ['壓低曝光', '相機用 ISO 100，手機把亮度往下拉。拍到全白的火花，後製也救不回顏色。', 'Expose low', 'ISO 100, or drag the brightness down on a phone. Sparks recorded pure white cannot be recovered.'], ['拍出光軌', '相機曝光 1 到數秒；iPhone 用原況照片，再轉成長曝光。', 'Record the trails', 'One to a few seconds; on iPhone, turn a Live Photo into a long exposure.'], ['固定不動', '用腳架，或把手機靠在欄杆上，先對遠方大樓的燈鎖定對焦。', 'Hold still', 'Tripod or railing, and lock focus on distant lights first.'], ['站在上風處', '開場前 1 到 2 分鐘煙最少，先拍。', 'Stand upwind', 'The first minute or two has the least smoke.'], ['同一位置多拍幾張', '挑煙少、位置不重疊的 2 到 4 張，回來用「多張疊成一張」。', 'Take several from one spot', 'Pick 2 to 4 clean shots that do not overlap, then use Stack shots.']];
+function nyTips() { const o = el('ol', 'nytips'); for (const t of NY_TIPS) { const l = el('li'); l.append(el('b', null, zt(t[0], t[2])), el('span', null, zt(t[1], t[3]))); o.appendChild(l); } openDialog(zt('煙火拍攝小抄', 'Shooting fireworks'), o); }
+async function nySkin() { // stage light on a face: the person map finds the skin, and only the skin is brought back
+  const I = S.cur; if (!I || !I.src || !GL) return null; endIntro(); hideInvite(true); busy(true, zt('AI 尋找膚色（第一次較久）', 'AI is finding skin (first time takes longer)'), .2);
+  try {
+    const ras = await aiRaster(I, 'ai-skin', f => busy(true, zt('AI 尋找膚色（第一次較久）', 'AI is finding skin (first time takes longer)'), f)); if (S.cur !== I) return null;
+    if (!ras) { toast(zt('這張照片裡找不到夠大的人物', 'No person large enough was found in this photo'), 3400); return null; }
+    const c = acSkin(I); let adj = { temp: 0, tint: -25, saturation: -18, exposure: .2 };
+    if (c) { const tg = [1, .64, .5], e = c.map((v, i) => v / tg[i]), mx = Math.max(...e), g = e.map(v => 255 * Math.pow(Math.max(v / mx, .02), 1 / 2.2)), w = wbFromColor(g[0], g[1], g[2]), Y = .2126 * c[0] + .7152 * c[1] + .0722 * c[2], cast = Math.max(...g) - Math.min(...g);
+      adj = { temp: Math.round(clamp(w[0] * .9, -90, 90)), tint: Math.round(clamp(w[1] * .9, -90, 90)), saturation: -Math.round(clamp(cast / 6, 0, 26)), exposure: +clamp(Math.log2(.34 / Math.max(.02, Y)) * .4, -.4, .9).toFixed(2) }; }
+    const old = P.masks.findIndex(m => m.name === NY_MASK); if (old >= 0) P.masks.splice(old, 1);
+    const m = placeRefined(ras, NY_MASK, adj); S.overlay = false; syncAll(); invalidate(0); toast(zt('只校正皮膚，舞台燈的顏色保留。強弱可到「專業」→「遮罩」調整', 'Only the skin was corrected; the stage light stays. Fine-tune it under Pro, Masks'), 4200); return m;
+  } catch (e) { console.warn(e); toast(zt('AI 無法使用：', 'AI unavailable: ') + (e && e.message || e), 4200); return null; } finally { busy(false); }
+}
+let nyTick = 0, nyWatch = 0, nyTaps = 0;
+function nyClose() { const p = $('#ny'); if (p) p.remove(); clearInterval(nyTick); clearInterval(nyWatch); const b = $('#ny-pill'); if (b) { b.hidden = false; b.setAttribute('aria-expanded', 'false'); } }
+function nyOpen() {
+  nyClose(); hideInvite(true); const pill = $('#ny-pill'); if (pill) { pill.hidden = true; pill.setAttribute('aria-expanded', 'true'); }
+  const p = el('section'); p.id = 'ny'; p.setAttribute('aria-label', zt('跨年限定', 'New Year edition'));
+  const hd = el('div', 'nyh'), tt = el('b', null, zt('跨年限定', 'New Year edition')), ck = el('button', 'nyc'), op = el('button', 'nyo', zt('換照片', 'Open photo')), x = ibtn('x', zt('關閉', 'Close'), nyClose);
+  ck.type = 'button'; ck.onclick = () => { if (++nyTaps % 5 === 0) nyParty(zt('新年抽籤', 'Your 2027 draw'), nyWish()); }; op.type = 'button'; op.onclick = () => { const b = $('#b-open') || document.querySelector('#top [id*=open]'); if (b) b.click(); }; hd.append(tt, ck, op, x); p.appendChild(hd);
+  const pad = n => String(n).padStart(2, '0'), tick = () => { const d = NY_T0 - Date.now(); ck.textContent = d > 0 ? zt('倒數 ', '') + pad(d / 36e5 | 0) + ':' + pad(d / 6e4 % 60 | 0) + ':' + pad(d / 1e3 % 60 | 0) : zt('2027 新年快樂', 'Happy 2027'); }; tick(); nyTick = setInterval(tick, 1000);
+  const tabs = el('div', 'nyt'), body = el('div', 'nyb'); tabs.setAttribute('role', 'tablist'); p.append(tabs, body);
+  const draw = () => {
+    body.textContent = ''; tabs.querySelectorAll('button').forEach(b => { const on = b.dataset.t === S.nyTab; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+    const row = el('div', 'nyr'); body.appendChild(row);
+    if (S.nyTab === 'words') { for (const T of NYS.words) { const b = el('button', 'nyk'); b.type = 'button'; b.append(templateTile(T), el('span', null, zt(T.zh, T.name))); b.onclick = () => { if (!S.cur || !S.cur.src) return; applyTemplate(T); mark(); }; row.appendChild(b); }
+      const off = el('button', 'nyk'); off.type = 'button'; const s = el('i'); s.appendChild(icon('x')); off.append(s, el('span', null, zt('不加字', 'None'))); off.onclick = () => { P.frame = JSON.parse(JSON.stringify(DEF.frame)); P.text = []; S.textSel = -1; syncAll(); invalidate(2); commit('Frame reset'); }; row.prepend(off);
+      body.appendChild(el('p', 'nyn', zt('文字可以在照片上直接拖曳；想改字，到「外框」編輯。', 'Drag the text on the photo. Edit the words under Frame.'))); return; }
+    if (S.nyTab === 'fire') { const g = el('div', 'nyg'), a = el('button', 'pri', zt('一鍵通透煙火', 'Make it clear')), m = el('button', null, zt('多張疊成一張', 'Stack shots')); a.type = m.type = 'button'; a.id = 'ny-auto'; m.id = 'ny-stack'; a.onclick = () => { if (!(nyOn() && S.ny.id === 'auto')) nyApply('fire', 'auto'); mark(); }; m.title = zt('同一個位置拍的 2 到 8 張，用「變亮」疊在一起', '2 to 8 shots from one spot, joined with Lighten');
+      m.onclick = () => { const i = el('input'); i.type = 'file'; i.accept = 'image/*'; i.multiple = true; i.hidden = true; i.onchange = () => { const f = [...i.files]; i.remove(); if (f.length) nyStack(f); }; appEl.appendChild(i); i.click(); }; g.append(a, m); body.prepend(g); }
+    if (S.nyTab === 'fire') { const b = el('button', 'nyk'), i = el('i'); b.type = 'button'; b.id = 'ny-tips'; i.appendChild(icon('info')); b.append(i, el('span', null, zt('拍攝小抄', 'Shooting tips'))); b.onclick = nyTips; row.appendChild(b); }
+    if (S.nyTab === 'stage' && GL) { const b = el('button', 'nyk ai'); b.type = 'button'; b.id = 'ny-skin'; const s = el('i'); s.appendChild(icon('face')); b.append(s, el('span', null, zt('AI 救膚色', 'AI skin rescue'))); b.title = zt('臉被舞台燈染紫、染藍時，只校正皮膚', 'Corrects only the skin when stage light tints it'); b.onclick = () => nySkin(); row.appendChild(b); }
+    for (const s of NYS[S.nyTab]) { const b = el('button', 'nyk'); b.type = 'button'; b.dataset.ny = s.id; const i = el('i'); i.style.background = s.bg; b.append(i, el('span', null, zt(s.zh, s.en))); b.title = zt(s.tip[0], s.tip[1]); b.onclick = () => { nyApply(S.nyTab, s.id); mark(); }; row.appendChild(b); }
+    const sl = el('label', 'nys'), r = el('input'), v = el('output'); r.type = 'range'; r.min = 0; r.max = 150; r.value = S.nyAmt; r.id = 'ny-amt'; v.textContent = S.nyAmt; r.oninput = () => { S.nyAmt = +r.value; v.textContent = r.value; if (nyOn()) nyBlend(S.nyAmt / 100); }; r.onchange = () => { if (nyOn()) commit(zt('跨年風格強度', 'New Year strength'), 'ny-amt'); }; r.ondblclick = () => { r.value = 100; r.oninput(); r.onchange(); };
+    sl.append(el('span', null, zt('強度', 'Strength')), r, v); body.append(sl, el('p', 'nyn')); mark(); };
+  const mark = () => { const on = nyOn() ? S.ny.id : null; body.querySelectorAll('[data-ny]').forEach(b => { b.classList.toggle('on', b.dataset.ny === on); b.setAttribute('aria-pressed', b.dataset.ny === on); }); const n = body.querySelector('.nyn'), s = on && [...NYS.fire, ...NYS.stage].find(q => q.id === on); if (n && S.nyTab !== 'words') n.textContent = s ? zt(s.tip[0] + '。再點一次可取消。', s.tip[1] + '. Tap again to undo.') : S.nyTab === 'fire' ? zt('按「換照片」丟一張煙火進來，會自動調整。', 'Open a fireworks photo and it is adjusted by itself.') : zt('臉被燈光染色？先點「AI 救膚色」。', 'Faces tinted by the lights? Try AI skin rescue first.'); };
+  for (const [t, zh, en] of [['fire', '煙火', 'Fireworks'], ['stage', '演唱會', 'Concert'], ['words', '跨年文字', 'Words']]) { const b = el('button', null, zt(zh, en)); b.type = 'button'; b.dataset.t = t; b.setAttribute('role', 'tab'); b.onclick = () => { S.nyTab = t; draw(); }; tabs.appendChild(b); }
+  p.addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); nyClose(); } }); for (const t of ['pointerdown', 'wheel', 'touchstart']) p.addEventListener(t, e => e.stopPropagation(), { passive: true });
+  $('#view').appendChild(p); draw(); p._mark = mark;
+  // a photo opened while this panel shows Fireworks is adjusted once, after its own import steps have settled
+  let seen = S.cur, len = -1, still = 0; nyWatch = setInterval(() => { const I = S.cur; if (!I || I === seen) return; const bz = $('#busy'); if (!I.src || !I.stats || I.kind === 'demo' || I.kind === 'sample' || (bz && !bz.hidden)) { still = 0; return; } if (I.hist.length !== len || tweens.length) { len = I.hist.length; still = 0; return; } if (++still < 3) return; seen = I; len = -1; still = 0; if (S.nyTab !== 'fire' || I.hist.length > 3 || I._nyDone) return; I._nyDone = true; if (nyNight(I).mid > .42) { toast(zt('這張不像夜晚的煙火，沒有自動調整', 'This does not look like fireworks at night, so nothing was changed'), 3000); return; } nyApply('fire', 'auto'); mark(); }, 300);
+}
+function nyInvite(big) { // the same door on the first screen, right under the main button
+  if (!NY_ON) return; const g = el('button'); g.type = 'button'; g.id = 'ny-inv'; g.append(el('i'), el('span', null, zt('跨年限定：煙火、演唱會修圖', 'New Year edition: fireworks, concerts'))); g.onclick = () => nyOpen(); if (big.parentNode) big.after(g);
+}
+function nyInit() {
+  if (!NY_ON) return; const b = el('button'); b.id = 'ny-pill'; b.type = 'button'; b.setAttribute('aria-expanded', 'false'); const s = el('i'); b.append(s, el('span', null, zt('跨年限定', 'New Year'))); b.onclick = () => nyOpen(); b.addEventListener('pointerdown', e => e.stopPropagation()); $('#view').appendChild(b);
+  syncers.push(() => { const p = $('#ny'); if (p && p._mark) p._mark(); b.lastChild.textContent = zt('跨年限定', 'New Year'); });
+  // midnight, a finished export, and typing 2027
+  const wait = NY_T0 - Date.now(); if (wait > 0 && wait < 2e9) setTimeout(() => nyParty(zt('新年快樂 2027', 'Happy New Year 2027'), nyWish()), wait);
+  const cheer = () => { if (Date.now() - nyLast > 6e4) nyParty(zt('新年快樂 2027', 'Happy New Year 2027'), nyWish()); }, cd = clickDownload, ss = saveSheet; clickDownload = function () { cheer(); return cd.apply(this, arguments); }; saveSheet = function () { cheer(); return ss.apply(this, arguments); };
+  let typed = ''; addEventListener('keydown', e => { if (/input|textarea|select/i.test(e.target.tagName || '')) return; typed = (typed + e.key).slice(-4); if (typed === '2027') { typed = ''; nyParty(null, nyWish()); } });
+  if (NY_Q.has('nye')) { const w = setInterval(() => { if (S.cur && S.cur.src) { clearInterval(w); nyOpen(); } }, 300); }
+}
+setTimeout(nyInit, 0);
+// ============================================================================
+// Visitor counts (GoatCounter: no cookies). Off until stats.js carries a code, and only on the public site.
+// Sends which button was used, never a photo, a file name or anything typed.
+// ============================================================================
+const STAT_SEEN = new Set();
+const statCode = () => { const c = String(window.VG_STATS || '').trim().toLowerCase().replace(/^https?:\/\//, '').replace(/\.goatcounter\.com.*$/, ''); return /^[a-z0-9][a-z0-9-]{0,49}$/.test(c) ? c : ''; };
+const statOff = () => !statCode() || location.protocol !== 'https:' || !/\.github\.io$/.test(location.hostname) || store.get('noStats', 0) || navigator.doNotTrack === '1' || navigator.globalPrivacyControl === true;
+function stat(name, title) { // each thing once per visit
+  try { if (statOff() || STAT_SEEN.has(name)) return; STAT_SEEN.add(name); const ev = name !== '/', q = { p: name, t: title, r: ev ? '' : document.referrer, e: ev ? 'true' : '', s: screen.width, b: navigator.webdriver ? 153 : '', rnd: Math.random().toString(36).slice(2, 7) };
+    const u = 'https://' + statCode() + '.goatcounter.com/count?' + Object.keys(q).filter(k => q[k] !== '').map(k => k + '=' + encodeURIComponent(q[k])).join('&'); if (!(navigator.sendBeacon && navigator.sendBeacon(u))) new Image().src = u; } catch (e) {}
+}
+function openStats() {
+  const b = el('div'), on = () => !store.get('noStats', 0), n = el('p', 'nysn'), t = el('button', 'btn ln'); b.append(el('p', null, zt('這個網站會計算有多少人來、用了哪些功能（例如「開啟照片」「匯出」），使用 GoatCounter，不使用 cookie。照片、檔名和你輸入的文字都不會傳送。', 'This site counts visits and which features are used, such as opening or exporting a photo. It uses GoatCounter, without cookies. Photos, file names and anything you type are never sent.')), n, t);
+  t.type = 'button'; const d = () => { n.textContent = on() ? zt('目前：這台裝置會計入', 'Now: this device is counted') : zt('目前：這台裝置不計入', 'Now: this device is not counted'); t.textContent = on() ? zt('不要計入我', 'Do not count me') : zt('重新計入', 'Count me again'); }; t.onclick = () => { store.set('noStats', on() ? 1 : 0); d(); }; d(); openDialog(zt('隱私與統計', 'Privacy and counts'), b);
+}
+setTimeout(() => {
+  const go = () => { if (NY_Q.get('me') === '1' && !store.get('noStats', 0)) { store.set('noStats', 1); toast(zt('這台裝置不再計入統計', 'This device is no longer counted'), 3000); } stat('/', '暮光 Vignette'); if (NY_Q.has('nye')) stat('ny-link', '從跨年連結進來'); };
+  if (document.readyState === 'complete') go(); else addEventListener('load', go);
+  const wrap = (f, n, t) => function () { stat(typeof n === 'function' ? n.apply(null, arguments) : n, typeof t === 'function' ? t.apply(null, arguments) : t); return f.apply(this, arguments); };
+  openFiles = wrap(openFiles, 'open-photo', '開啟照片'); clickDownload = wrap(clickDownload, 'save', '匯出或儲存'); saveSheet = wrap(saveSheet, 'save', '匯出或儲存'); nyOpen = wrap(nyOpen, 'ny-open', '打開跨年版');
+  nyStack = wrap(nyStack, 'ny-stack', '煙火疊圖'); nySkin = wrap(nySkin, 'ny-skin', 'AI 救膚色'); nyApply = wrap(nyApply, (a, i) => 'ny-' + a + '-' + i, (a, i) => { const s = NYS[a].find(q => q.id === i); return '跨年風格：' + (s ? s.zh : i); });
+  rtAuto = wrap(rtAuto, 'retouch', '一鍵修膚去痘'); openIdPhoto = wrap(openIdPhoto, 'id-photo', '證件照');
+}, 10);
+// ============================================================================
 // Wiring and boot
 // ============================================================================
 function wire() {
@@ -10208,6 +10432,7 @@ function openMenu() {
   }
   if (ph || innerWidth < 1640) { const V = id => { const b = $('#' + id); if (b) b.click(); };
     it('wand', 'Smart restore', () => V('b-smart'), 'm-smart', !S.cur); it('text', zt('English', '繁體中文'), () => V('b-lang'), 'm-lang'); it('open', window.VG && window.VG.rp && window.VG.rp.on ? 'RAW prep on' : 'RAW prep off', () => V('b-rawprep'), 'm-rp'); it('info', 'Guide', () => V('b-tour'), 'm-tour'); sep(); }
+  if (statCode()) it('info', zt('隱私與統計', 'Privacy and counts'), openStats, 'm-stat');
   it('sound', SFX.on ? 'Sound off' : 'Sound on', () => setSound(!SFX.on));
   it('contrast', appEl.dataset.theme === 'light' ? 'Dark theme' : 'Light theme', () => setTheme(appEl.dataset.theme === 'light' ? 'dark' : 'light'));
   if (GL) it('idcard', 'ID photo sheet', openIdPhoto, 'm-id', !S.cur); it('link', 'Share the recipe', openShare); it('looks', 'Auto restore settings', () => window.VG_INTERNAL.openAR(), 'm-ar'); it('one', 'Performance settings', () => window.VG_INTERNAL.openPerf(), 'm-perf'); it('sparkle', 'Mask suggestions', () => window.VG_INTERNAL.openSuggest(), 'm-sugg'); if (!ph) it('keys', 'Keyboard shortcuts', openKeys); it('info', 'About', openAbout);
@@ -10256,7 +10481,7 @@ window.__app = {
   mockDownloads(spec) { const saved = []; S.downloads = { save: async req => { if (spec && spec.fail) throw { code: spec.fail, message: 'mock' }; saved.push({ filename: req.filename, size: req.data.size, type: req.data.type }); return { status: 'saved' }; } }; return saved; },
   setDrawerState: setDrawer, ask: t => askClaude(t), toggleClaude, syncAskPanel, stop: () => askCtl && askCtl.abort(), askBusy: () => askBusy,
   set(k, v) { P[k] = v; syncAll(); invalidate(0); commit(k + ' ' + v); }, commit, setTool, addMask, undo, redo, runAuto, applyCode, recipeCode, selectImage: i => selectImage(S.imgs[i]),
-  renderExport, rtAuto, rtAnalyse, rtPicked, rtBuild, aiFaces, peopleMap, aiRaster, addAIPart, AI_PARTS, AIM, acApply, acTarget, AC_MODES, setGuide, GUIDES, openCropIdeas, cropIdeas, compFocus, encodeFile, EXP, saveSheet, dofAnalyse, dofFocus, dofAuto, focusVideo, openIdPhoto, idMeasure, ID, setSTool, setMobileTab, setRightTab, setMode,
+  renderExport, nyOpen, nyClose, nyApply, nySkin, nyStack, nyNight, nyParty, NYS, applyTemplate, rtAuto, rtAnalyse, rtPicked, rtBuild, aiFaces, peopleMap, aiRaster, addAIPart, AI_PARTS, AIM, acApply, acTarget, AC_MODES, setGuide, GUIDES, openCropIdeas, cropIdeas, compFocus, encodeFile, EXP, saveSheet, dofAnalyse, dofFocus, dofAuto, focusVideo, openIdPhoto, idMeasure, ID, setSTool, setMobileTab, setRightTab, setMode,
   openFiles, raw: () => RAW, decodeRaw, embeddedJpegs, readSource: (img, w, h) => E.readSource(img.src, w, h), fitRawCurve, rawSrcRead: (H, w, h) => { const s = E.sourceFromRaw(H.data, H.w, H.h, H.curve, H.range, w, h, H.orient); const px = E.readSource(s, w, h); E.freeTex(s.tex); return px; }, autoParams, skyMask, subjectMask, viewRect, previewSize: () => previewSize(), setZoom, zoom100, zoomFit,
   pixel(u, v) { if (!GL) { if (!r2d) return null; const c = r2d.after; return [...c.getContext('2d', { willReadFrequently: true }).getImageData(Math.floor(u * (c.width - 1)), Math.floor(v * (c.height - 1)), 1, 1).data]; } const p = mainPipe, gl = E.gl, px = new Uint8Array(4); E.bind(p.fin); gl.readPixels(Math.floor(u * (p.w - 1)), Math.floor(v * (p.h - 1)), 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); return [...px]; },
   idle() { return new Promise(res => { const t = () => { if (dirtyStage >= 3 && !tweens.length && !thumbJobs.length && !S.cur.upgrading && !raf) res(true); else setTimeout(t, 60); }; t(); }); },
@@ -11369,7 +11594,7 @@ setLang(lang);
     const auto = setInterval(() => {
       if (running) return; if (seen('simple') && seen('pro')) { clearInterval(auto); return; }
       const I = window.VG_INTERNAL; if (!I || !I.getCur || !I.getCur() || seen(modeNow())) return;
-      if (document.querySelector('#invite:not([hidden]), #busy:not([hidden]), .dlg, #menu')) return;
+      if (document.querySelector('#invite:not([hidden]), #busy:not([hidden]), .dlg, #menu, #ny')) return;
       start();
     }, 900);
   }
