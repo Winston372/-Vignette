@@ -10891,7 +10891,8 @@ ZRX.push([/^Saves as (.+?)\.  Tokens: (.+)$/, m => '檔名會是 ' + m[1] + '。
 const ZHN = ZH;
 const LSKEY = 'vg-lang', RPKEY = 'vg-rawprep';
 let lang = 'zh';
-try { lang = localStorage.getItem(LSKEY) || 'zh'; } catch (e) {}
+// a link can choose the language (?lang=en); otherwise the last choice, then the browser's own: English only where nothing points to Chinese
+try { const q = new URLSearchParams(location.search).get('lang'), zh = (navigator.languages || [navigator.language || '']).some(l => /^zh/i.test(l)) || /Taipei|Hong_Kong|Macau|Shanghai/.test(Intl.DateTimeFormat().resolvedOptions().timeZone || ''); lang = /^en/i.test(q || '') ? 'en' : /^zh/i.test(q || '') ? 'zh' : localStorage.getItem(LSKEY) || (zh ? 'zh' : 'en'); } catch (e) {}
 const t2 = (zh, en) => lang === 'zh' ? zh : en;
 function tr(s) {
   const k = s.trim(); if (!k) return null;
@@ -10902,6 +10903,7 @@ function tr(s) {
 const textMap = new WeakMap(), attrMap = new WeakMap();
 function fixText(n) {
   if (n.nodeType !== 3 || !n.parentNode || /^(SCRIPT|STYLE|TEXTAREA)$/.test(n.parentNode.nodeName)) return;
+  if (n.parentNode && n.parentNode.dataset && n.parentNode.dataset.brand) { const w = lang === 'zh' ? '暮光' : 'Vignette'; if (n.nodeValue !== w) n.nodeValue = w; return; }
   const v = n.nodeValue, rec = textMap.get(n), en = rec && v === rec.zh ? rec.en : v;
   if (lang === 'zh') { const z = tr(en); if (z !== null) { textMap.set(n, { en, zh: z }); if (v !== z) n.nodeValue = z; } else if (rec) textMap.delete(n); }
   else if (rec && v === rec.zh) { textMap.delete(n); n.nodeValue = rec.en; }
